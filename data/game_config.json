@@ -1,0 +1,1561 @@
+{
+  "schemaVersion": 3,
+  "genre": "web-mystery-arg",
+  "meta": {
+    "title": "临江信息港 · 失物招领频道",
+    "subtitle": "翠微新村二区 7 号楼历史档案 2003-2004",
+    "era": "2002-2004",
+    "entry_page": "page_home",
+    "visitor_count_base": 4702,
+    "variant_profile": {
+      "carrier": "C_city_infoport_lost_found",
+      "mechanics": [
+        "M1_era_diff",
+        "M2_keyword_search",
+        "M3_floor_cipher",
+        "M4_photo_inspect",
+        "M5_pseudo_source",
+        "M6_mirror_carbon",
+        "M7_cs_wake"
+      ],
+      "shell": "V1_ie6_millennium",
+      "ending": "E2_dual_fate_loop"
+    },
+    "version": "1.6.0"
+  },
+  "intro_cards": [
+    "妈住院后，我回去给她拿东西，在铁盒里翻到半张迁户口的单子。姓名那块撕掉了。",
+    "桌上的旧电脑自己亮着，网页上的失物招领里也写着半张。",
+    "我想看看能不能对上。"
+  ],
+  "intro_brief": {
+    "window_title": "妈.txt - 记事本",
+    "lines": [
+      "电脑里能删的我都删了。",
+      "每年十月十一号夜里，它自己会亮。我就坐在这儿，等过了十一点一刻再关。",
+      "你爸当年签过字。"
+    ]
+  },
+  "mom_042_note": {
+    "author": "妈的字",
+    "text": "如果哪天它叫到 042，别签。"
+  },
+  "questions": [
+    {
+      "id": "q_half_stub",
+      "text": "招领里的半张，能跟我手里这半张对上吗？",
+      "source_page": "page_home",
+      "appear_when": {
+        "type": "initial"
+      },
+      "resolve_when": {
+        "type": "any",
+        "conditions": [
+          {
+            "type": "inspected",
+            "page": "page_archive_001",
+            "mode": "backside"
+          },
+          {
+            "type": "final_choice",
+            "value": "signed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q_era_diff",
+      "text": "这条招领怎么只有 2003 年有？",
+      "source_page": "page_home",
+      "appear_when": {
+        "type": "era_diff"
+      },
+      "resolve_when": {
+        "type": "unlocked",
+        "page": "page_final_log"
+      }
+    },
+    {
+      "id": "q_father_badge",
+      "text": "他为什么用的是他爸的号？",
+      "source_page": "page_badge_041",
+      "appear_when": {
+        "type": "inspected",
+        "page": "page_badge_041",
+        "mode": "backside"
+      },
+      "resolve_when": {
+        "type": "unlocked",
+        "page": "page_final_log"
+      }
+    },
+    {
+      "id": "q_042_crossed",
+      "text": "042 被划掉了。谁划的？",
+      "text_after_001": "042 是我，这事对上了。但签收簿上是谁划的，档案里没写。",
+      "source_page": "page_signbook_2314",
+      "appear_when": {
+        "type": "inspected",
+        "page": "page_signbook_2314",
+        "mode": "mirror"
+      },
+      "resolve_when": {
+        "type": "never"
+      }
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue_cuiwei_b2",
+      "label": "翠微新村二区",
+      "clue_kind": "search",
+      "source_page": "page_home",
+      "source_view": "招领首页 · 2003 年存档",
+      "summary": "2003 年旧档有只铁皮铅笔盒，地点写着翠微新村二区。",
+      "hand_note": "2003 年旧档有只铁皮铅笔盒，地点写着翠微新村二区。2004 年没了。"
+    },
+    {
+      "id": "clue_duty_sheet",
+      "label": "翠微二区值班表",
+      "clue_kind": "search",
+      "source_page": "page_badge_041",
+      "source_view": "041 工作证详情",
+      "summary": "夜班流水收在翠微二区值班表。",
+      "hand_note": "041 工作证底下写着，夜班流水收在翠微二区值班表。"
+    },
+    {
+      "id": "clue_umbrella_b2",
+      "label": "地下二层B2",
+      "clue_kind": "note",
+      "source_page": "page_umbrella_red",
+      "source_mode": "exposure",
+      "source_view": "编号 000 红伞 · 暗部",
+      "summary": "楼梯墙角刷着 B2，伞柄刻有半个舟字。",
+      "hand_note": "000 号红伞照片里，楼梯墙角刷着地下二层B2，伞柄刻着半个舟字。"
+    },
+    {
+      "id": "clue_signbook",
+      "label": "传达室签收簿",
+      "clue_kind": "search",
+      "source_page": "page_bus_14",
+      "source_view": "14 路公交交接本",
+      "summary": "西门值班室留着一本传达室签收簿。",
+      "hand_note": "14 路调度交接本里写着，西门值班室留着传达室签收簿。"
+    },
+    {
+      "id": "clue_alumni_gap",
+      "label": "周小舟",
+      "clue_kind": "note",
+      "source_page": "page_alumni_1990",
+      "source_view": "1989 级校友录 3 楼",
+      "summary": "1989 级三班校友录 3 楼的留帖人。",
+      "hand_note": "1989 级三班校友录 3 楼是周小舟写的。"
+    },
+    {
+      "id": "clue_blueprint_1989",
+      "label": "1989城建简图",
+      "clue_kind": "search",
+      "source_page": "page_bbs_cuiwei",
+      "source_view": "翠微论坛 1 楼",
+      "summary": "房管局留存的 7 号楼工程简图。",
+      "hand_note": "论坛 1 楼张工提过房管局的1989城建简图，档案号尾数是 0。"
+    },
+    {
+      "id": "clue_admin_id",
+      "label": "0214",
+      "clue_kind": "admin_id",
+      "source_page": "page_bbs_cuiwei",
+      "source_view": "翠微论坛 1 至 4 楼",
+      "summary": "按社区论坛 1 至 4 楼排出的四位维护工号。",
+      "hand_note": "按论坛 1 到 4 楼算出的四位维护工号是0214。"
+    },
+    {
+      "id": "clue_blueprint_seal",
+      "label": "1990-06-18封堵",
+      "clue_kind": "note",
+      "source_page": "page_blueprint_1989",
+      "source_mode": "exposure",
+      "source_view": "1989 规划施工图 · 涂抹层",
+      "summary": "7 号楼地上未动工，B2 于 1990-06-18 涌水封堵回填。",
+      "hand_note": "7 号楼地上没修，B2 在1990-06-18封堵回填。"
+    },
+    {
+      "id": "clue_signbook_truth",
+      "label": "042曾被划掉",
+      "clue_kind": "note",
+      "source_page": "page_signbook_2314",
+      "source_mode": "mirror",
+      "source_view": "传达室签收簿 · 底联",
+      "summary": "底联为 1990 年 42 人名册，042 陈默栏被划掉。",
+      "hand_note": "签收簿底联是 42 人名单，042曾被划掉，041 写着顶替。"
+    },
+    {
+      "id": "clue_date_1011",
+      "label": "1011",
+      "clue_kind": "admin_date",
+      "source_page": "page_archive_duty",
+      "source_view": "翠微二区值班表 · 041 行",
+      "summary": "值班表 041 行的入库月日。",
+      "hand_note": "值班表 041 行写入月日是1011。"
+    },
+    {
+      "id": "clue_source_token",
+      "label": "NIGHT_2314",
+      "clue_kind": "search",
+      "source_page": "page_admin_console",
+      "source_view": "旧后台 · 恢复日志",
+      "summary": "旧后台挂起的通道口令。",
+      "hand_note": "旧后台日志里挂着口令NIGHT_2314。"
+    },
+    {
+      "id": "clue_cs_mirror",
+      "label": "MIRROR_B2",
+      "clue_kind": "search",
+      "source_page": "page_cs_chat",
+      "source_view": "值班留言箱 · 招领处",
+      "summary": "冷备校验口令。",
+      "hand_note": "留言箱输 041 后，招领处回了口令MIRROR_B2。"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_home",
+      "url": "http://lost.ljinfo.net.cn/index.htm",
+      "title": "临江信息港 · 失物招领频道",
+      "nav_label": "失物招领首页",
+      "tier": 0,
+      "era_versions": [
+        "2004",
+        "2003"
+      ],
+      "unlock_rule": {
+        "type": "initial"
+      },
+      "provides_clues": [
+        "clue_cuiwei_b2"
+      ],
+      "links_to": [
+        "page_badge_041",
+        "page_umbrella_red",
+        "page_bus_14",
+        "page_alumni_1990"
+      ],
+      "pseudo_source": "<!-- 临江信息港 失物招领频道 v2.1 2002-2004 -->\n<!-- 041: 2004 版已删去二区门牌与部分旧条目。 -->",
+      "body_by_era": {
+        "2004": "临江信息港生活服务子频道，免费发布寻物与招领启事。每晚 23:00 后部分历史条目只读。",
+        "2003": "近几日翠微新村二区西侧失物增多。23:00 后自动登记物品均归入 7 号楼地下二层，请失主核对。"
+      },
+      "listings_by_era": {
+        "2004": [
+          {
+            "type": "寻物",
+            "title": "摩托罗拉寻呼机一部，黑色外壳。拾到者请呼 126-3378，必有重谢",
+            "location": "人民路百货大楼",
+            "date": "2004-03-14",
+            "status": "寻物中"
+          },
+          {
+            "type": "招领",
+            "title": "蓝色塑料工作证，证号 041",
+            "location": "翠微新村",
+            "date": "2003-10-11",
+            "status": "待认领",
+            "has_photo": true,
+            "is_new": true,
+            "target_page": "page_badge_041"
+          },
+          {
+            "type": "寻物",
+            "title": "黑色钱包，内有小灵通充值卡与月票",
+            "location": "汽车北站候车室",
+            "date": "2004-03-10",
+            "status": "寻物中"
+          },
+          {
+            "type": "招领",
+            "title": "褪色红色折叠伞一把，编号 000",
+            "location": "翠微新村",
+            "date": "2003-10-09",
+            "status": "无主",
+            "has_photo": true,
+            "target_page": "page_umbrella_red"
+          },
+          {
+            "type": "招领",
+            "title": "旧水泥抹子一把，编号 039",
+            "location": "翠微新村",
+            "date": "2003-10-09",
+            "status": "已认领"
+          },
+          {
+            "type": "寻物",
+            "title": "自行车钥匙一串，带黄色小挂件",
+            "location": "临江二中门口",
+            "date": "2004-03-07",
+            "status": "寻物中"
+          },
+          {
+            "type": "招领",
+            "title": "旧黄铜钥匙一串，带锈铁环",
+            "location": "翠微新村",
+            "date": "2003-10-08",
+            "status": "已认领"
+          }
+        ],
+        "2003": [
+          {
+            "type": "寻物",
+            "title": "摩托罗拉寻呼机一部，黑色外壳。拾到者请呼 126-3378，必有重谢",
+            "location": "人民路百货大楼",
+            "date": "2003-10-12",
+            "status": "寻物中"
+          },
+          {
+            "type": "招领",
+            "title": "蓝色塑料工作证，证号 041",
+            "location": "翠微新村二区 7号楼地下二层",
+            "date": "2003-10-11",
+            "status": "待认领",
+            "has_photo": true,
+            "is_new": true,
+            "is_diff": true,
+            "target_page": "page_badge_041"
+          },
+          {
+            "type": "招领",
+            "title": "褪色红色折叠伞一把，编号 000",
+            "location": "翠微新村二区 西侧楼梯间",
+            "date": "2003-10-09",
+            "status": "无主",
+            "has_photo": true,
+            "target_page": "page_umbrella_red"
+          },
+          {
+            "type": "招领",
+            "title": "旧水泥抹子一把，编号 039",
+            "location": "翠微新村二区 7号楼地下二层",
+            "date": "2003-10-09",
+            "status": "已认领",
+            "is_diff": true
+          },
+          {
+            "type": "招领",
+            "title": "旧黄铜钥匙一串，带锈铁环",
+            "location": "翠微新村二区 7号楼地下二层",
+            "date": "2003-10-08",
+            "status": "已认领",
+            "is_diff": true
+          },
+          {
+            "type": "招领",
+            "title": "旧铁皮铅笔盒，内夹半张 2003 户籍迁移存根",
+            "location": "翠微新村二区 7号楼地下二层",
+            "date": "2003-10-06",
+            "status": "异常封存",
+            "is_diff": true,
+            "clue_id": "clue_cuiwei_b2"
+          },
+          {
+            "type": "招领",
+            "title": "男式黑色皮夹（002），内含旧宅房产票据",
+            "location": "翠微新村二区 7号楼西侧",
+            "date": "2003-09-02",
+            "status": "已认领",
+            "is_diff": true
+          }
+        ]
+      },
+      "voice_notes": [
+        {
+          "role": "041",
+          "tag": "维护员 041 批注",
+          "text": "23:00 后只保留常规条目。看到这页就退，别查以前的备份。"
+        }
+      ]
+    },
+    {
+      "id": "page_badge_041",
+      "url": "http://lost.ljinfo.net.cn/item/041.htm",
+      "title": "招领详情：蓝色塑料工作证",
+      "nav_label": "041工作证详情",
+      "tier": 1,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "link"
+      },
+      "provides_clues": [
+        "clue_duty_sheet"
+      ],
+      "links_to": [
+        "page_home"
+      ],
+      "pseudo_source": "<!-- AUTO_RESTORE 23:14:02: LF-2003-041 流水已归档至 翠微二区值班表 -->\n<!-- 041: 锁一。别动。 -->",
+      "detail_fields": [
+        {
+          "label": "招领编号",
+          "value": "LF-2003-041",
+          "mono": true
+        },
+        {
+          "label": "物品",
+          "value": "临江信息港维护部工作证，蓝色塑料"
+        },
+        {
+          "label": "工作证编号",
+          "value": "041",
+          "mono": true
+        },
+        {
+          "label": "原登记地点",
+          "value": "翠微新村二区 7号楼地下二层"
+        },
+        {
+          "label": "登记时间",
+          "value": "2003-10-11 23:14",
+          "mono": true
+        },
+        {
+          "label": "登记方式",
+          "value": "夜间自动"
+        },
+        {
+          "label": "当前状态",
+          "value": "待认领"
+        },
+        {
+          "label": "经办备注",
+          "value": "原持证人自 2003 年 10 月 12 日起失联。机房桌面留有工作证一枚，背面有圆珠笔字。"
+        }
+      ],
+      "evidence": {
+        "image": "assets/evidence/badge_041.jpg",
+        "caption": "2003-10-11 23:14 留档照片",
+        "exposure_text": "桌面划痕旁写着圆珠笔小字：锁一。",
+        "backside_text": "不是在招领，是在点名。\n041 是我爸的号，我顶上去了。后面的就卡在这儿。\n看到这张卡，关掉网页。\n—— 041"
+      },
+      "body_by_era": {
+        "2004": "持证人自 2003 年 10 月 12 日起失联。机房桌面留下一张反扣的工作证。"
+      },
+      "voice_notes": [
+        {
+          "role": "b2",
+          "tag": "招领处",
+          "text": "您好，该物品对应的夜间流水已同步至 翠微二区值班表。感谢您的耐心等待。"
+        }
+      ]
+    },
+    {
+      "id": "page_umbrella_red",
+      "url": "http://lost.ljinfo.net.cn/item/000.htm",
+      "title": "招领详情：褪色红色折叠伞",
+      "nav_label": "000号红伞详情",
+      "tier": 1,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "link"
+      },
+      "provides_clues": [
+        "clue_umbrella_b2"
+      ],
+      "links_to": [
+        "page_home"
+      ],
+      "pseudo_source": "<!-- 编号：LF-2003-000 | 未编入 42 人名册 | 录入：2003-10-09 23:14 -->",
+      "detail_fields": [
+        {
+          "label": "招领编号",
+          "value": "LF-2003-000",
+          "mono": true
+        },
+        {
+          "label": "物品",
+          "value": "儿童款褪色红色折叠伞，伞柄刻有半个字"
+        },
+        {
+          "label": "拾获地点",
+          "value": "翠微新村二区西侧楼梯间"
+        },
+        {
+          "label": "登记时间",
+          "value": "2003-10-09 23:14",
+          "mono": true
+        },
+        {
+          "label": "当前状态",
+          "value": "无主"
+        },
+        {
+          "label": "经办备注",
+          "value": "当晚无雨。入库时伞面带水，三天未干。"
+        }
+      ],
+      "evidence": {
+        "image": "assets/evidence/umbrella_red.jpg",
+        "caption": "2003-10-09 楼梯间实拍留档",
+        "exposure_text": "水泥墙角刷着白漆：地下二层B2。伞柄木头磨损处刻着半个「舟」字。",
+        "backside_text": "相纸背面印着冲印时间戳：2003-10-09 23:14。",
+        "exposure_clue_id": "clue_umbrella_b2"
+      },
+      "body_by_era": {
+        "2004": "当晚无雨。入库时伞面带水，三天未干。"
+      }
+    },
+    {
+      "id": "page_bus_14",
+      "site_theme": "bus",
+      "url": "http://bus.ljinfo.net.cn/line14_notice.htm",
+      "title": "临江公交时刻查询 · 14 路末班车临时甩站通告",
+      "nav_label": "临江公交14路通告",
+      "tier": 1,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "link"
+      },
+      "provides_clues": [
+        "clue_signbook"
+      ],
+      "links_to": [
+        "page_home"
+      ],
+      "pseudo_source": "<!-- 临江公交调度室备份页 -->",
+      "body_by_era": {
+        "2004": "【临江市公共交通总公司营运通告】\n自 2003 年 10 月 8 日起，14 路末班车取消停靠翠微新村西门一站，恢复时间另行通知。\n\n----------------------------------------\n[调度室交接本]\n10.4　末班 23:14 西门上来一人，灰衣服，没投币，坐最后一排。到终点人没了，座位是湿的。\n10.5　同上。\n10.6　同上。小刘不肯跑这趟了。\n10.7　去西门值班室翻了传达室签收簿。夜里那几行签的是王师傅、林阿姨。白天问了，都说没出过门。"
+      }
+    },
+    {
+      "id": "page_alumni_1990",
+      "site_theme": "alumni",
+      "url": "http://school.ljinfo.net.cn/class89/guestbook.htm",
+      "title": "临江校友录 · 临江二小 1989 级三班留言板",
+      "nav_label": "临江1989级校友录",
+      "tier": 1,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "link"
+      },
+      "provides_clues": [
+        "clue_alumni_gap"
+      ],
+      "links_to": [
+        "page_home"
+      ],
+      "pseudo_source": "<!-- 最后一条留言 IP：127.0.0.1 -->",
+      "posts": [
+        {
+          "floor": "1楼",
+          "author": "林小燕",
+          "time": "2002-09-14 20:11",
+          "content": "终于找到组织了。我是以前坐第一排的林小燕，大家还在临江吗，留个 QQ 吧。谁有陈默消息，他家 90 年搬去人民路以后就没见过。"
+        },
+        {
+          "floor": "2楼",
+          "author": "张敏",
+          "time": "2003-10-07 18:45",
+          "content": "前两天在翠微菜场碰见陈默他妈了，一个人拎着菜，脸色不太好。我今年刚换到铁北那家店上班，下班晚。听说陈默去外地念大学了，这几天他妈把老宅卖掉，单独把户口迁走了。"
+        },
+        {
+          "floor": "3楼",
+          "author": "周小舟",
+          "time": "2003-10-10 23:14",
+          "content": "小默，你那边也下雨了？\n伞在我这儿。你别再上去拿了。",
+          "clue_id": "clue_alumni_gap"
+        },
+        {
+          "floor": "4楼",
+          "author": "临江二小 1989 级三班相册管理员",
+          "time": "2003-10-12 09:00",
+          "content": "1989 级三班秋游合照扫进来了。第二排那块不是扫描坏点，底片上也有。",
+          "photo_url": "assets/evidence/alumni_photo_1989.jpg",
+          "photo_caption": "临江二小 1989 级三班秋游留念 1989.10"
+        }
+      ],
+      "body_by_era": {
+        "2004": "该班级留言板已于 2003 年 10 月停止新注册。"
+      }
+    },
+    {
+      "id": "page_bbs_cuiwei",
+      "site_theme": "bbs",
+      "url": "http://bbs.ljinfo.net.cn/thread/cuiwei2.htm",
+      "title": "翠微社区论坛 · 二区 7 号楼怎么查不到竣工图？",
+      "nav_label": "社区论坛 · 翠微旧帖",
+      "tier": 2,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "puzzle",
+        "puzzle_id": "puz_search_cuiwei"
+      },
+      "provides_clues": [
+        "clue_blueprint_1989",
+        "clue_admin_id"
+      ],
+      "links_to": [
+        "page_home"
+      ],
+      "pseudo_source": "<!-- 2003-10-11 23:05 BY 041 | 2003-10-13 00:08 BY AUTO_RESTORE -->",
+      "has_cipher_verifier": true,
+      "posts": [
+        {
+          "floor": "1楼",
+          "author": "老棉纺厂张工",
+          "time": "2003-10-10 19:22",
+          "content": "我当年在二区筹建处干过。7 号楼 90 年挖过两层地下室，后来一夜之间填平了，种上了冬青，房管局那张1989城建简图上还有它，档案号尾数是 0。那排冬青现在长得都快齐二楼窗台了。",
+          "clue_id": "clue_blueprint_1989"
+        },
+        {
+          "floor": "2楼",
+          "author": "二区3栋李姐",
+          "time": "2003-10-11 08:40",
+          "content": "楼上的记错了吧，二区就 6 栋，我在 3 栋住了十几年。花坛那块晚上倒是老有响动，物业说是水管。对了，明天早上西片停水半天，大家记得提前接水。"
+        },
+        {
+          "floor": "3楼",
+          "author": "夜班出租老刘",
+          "time": "2003-10-11 14:15",
+          "content": "昨晚北站拉了个喝多的，折腾到天亮才睡。我住 4 号楼 102，前天一点多收车回来，传达室灯亮着，签收本摊在桌上，最后一行是我对门老赵的名字，墨还没干。"
+        },
+        {
+          "floor": "锁帖线",
+          "author": "维护员 041",
+          "time": "2003-10-11 23:05",
+          "content": "本帖已锁定归档。"
+        },
+        {
+          "floor": "4楼",
+          "author": "【招领处】",
+          "time": "2003-10-13 00:08",
+          "role": "b2",
+          "content": "您好，本帖已自动解除锁定。核验工号顺次为：1 楼档案号尾数、实际楼栋总数减 4、3 楼住户门牌百位、本条回复所在楼层数。"
+        },
+        {
+          "floor": "5楼",
+          "author": "维护员 041",
+          "time": "2003-10-13 00:12",
+          "role": "041",
+          "content": "[该回复已被管理员删除]　删除理由：别算。"
+        }
+      ],
+      "body_by_era": {
+        "2004": "发帖版块：临江生活 / 邻里杂谈"
+      }
+    },
+    {
+      "id": "page_blueprint_1989",
+      "site_theme": "archive",
+      "url": "http://arch.ljinfo.net.cn/cuiwei/blueprint1989.htm",
+      "title": "城建档案室 · 翠微新村二区 1989 规划施工图",
+      "nav_label": "1989 规划施工图",
+      "tier": 2,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "puzzle",
+        "puzzle_id": "puz_search_blueprint"
+      },
+      "provides_clues": [
+        "clue_blueprint_seal"
+      ],
+      "links_to": [
+        "page_bbs_cuiwei"
+      ],
+      "pseudo_source": "<!-- 图档检索号：CJ-1989-B20 -->",
+      "evidence": {
+        "image": "assets/evidence/blueprint_1989.jpg",
+        "caption": "1989 规划施工图扫描件",
+        "exposure_text": "7 号楼地下二层 B2 管网井。1990-06-18 突发涌水封堵，地上部分未动工即取消施工。",
+        "backside_text": "图纸背面收件章：1990-06-19 移交冷备封存。",
+        "exposure_clue_id": "clue_blueprint_seal"
+      },
+      "body_by_era": {
+        "2004": "图名：翠微新村二区 1989 规划施工图，留存号 CJ-1989-B20。\n1990 年 6 月后，图纸右下角 7 号楼数据被黑墨覆盖。"
+      }
+    },
+    {
+      "id": "page_signbook_2314",
+      "site_theme": "archive",
+      "url": "http://lost.ljinfo.net.cn/archive/signbook_2314.htm",
+      "title": "内部留档 · 翠微二区西门传达室签收簿",
+      "nav_label": "传达室签收簿",
+      "tier": 2,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "puzzle",
+        "puzzle_id": "puz_search_signbook"
+      },
+      "provides_clues": [
+        "clue_signbook_truth"
+      ],
+      "links_to": [
+        "page_bus_14"
+      ],
+      "pseudo_source": "<!-- 双面复写联，背面压印 1990 年 6 月 18 日 42 人名册底稿 -->",
+      "evidence": {
+        "image": "assets/evidence/signbook_2314.jpg",
+        "caption": "翠微二区西门传达室签收簿",
+        "mirror_text": "1990-06-18 沉默名册共 42 人：001 工头，002 陈建华，003 至 040 知情住户。\n第 041 栏原为老孙，已故。旁注：孙某顶替入列。\n最末第 042 号栏「陈默」字迹被反复划掉。旁注：尚未到场。",
+        "backside_text": "纸页反面复写字迹与底层一致，42 个编号依次排到了 2003 年 10 月。",
+        "mirror_clue_id": "clue_signbook_truth"
+      },
+      "body_by_era": {
+        "2004": "2003 年 10 月 8 日至 11 日每晚 23:14，西门传达室签收本多出一串手写签字。\n第 41 号字迹凌乱，末行第 42 号被人用黑墨划去。"
+      }
+    },
+    {
+      "id": "page_archive_duty",
+      "site_theme": "archive",
+      "url": "http://lost.ljinfo.net.cn/archive/cuiwei_duty.htm",
+      "title": "维护部内网 · 翠微二区夜间自动入库值班表",
+      "nav_label": "翠微二区值班表",
+      "tier": 2,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "puzzle",
+        "puzzle_id": "puz_search_duty"
+      },
+      "provides_clues": [
+        "clue_date_1011"
+      ],
+      "links_to": [
+        "page_home"
+      ],
+      "has_admin_login_entry": true,
+      "pseudo_source": "<!-- AUTO_RESTORE: 队列上限 42 | 完成 41/42 | 审核终端需维护工号与入库月日 -->\n<!-- 041: 锁二与锁三在这里。 -->",
+      "duty_rows": [
+        {
+          "seq": "001",
+          "date": "2003-10-08",
+          "time": "23:14",
+          "item": "生锈施工钢印一枚，工头",
+          "note": "已认领"
+        },
+        {
+          "seq": "002",
+          "date": "2003-09-02",
+          "time": "23:14",
+          "item": "男式黑色皮夹，陈建华",
+          "note": "已认领"
+        },
+        {
+          "seq": "003-038",
+          "date": "2003-10-09",
+          "time": "23:14",
+          "item": "批量旧钥匙与房门牌，三十六户",
+          "note": "已认领"
+        },
+        {
+          "seq": "039",
+          "date": "2003-10-09",
+          "time": "23:14",
+          "item": "旧水泥抹子一把",
+          "note": "已认领"
+        },
+        {
+          "seq": "040",
+          "date": "2003-10-10",
+          "time": "23:14",
+          "item": "旧铝制饭盒，缺盖",
+          "note": "已认领"
+        },
+        {
+          "seq": "041",
+          "date": "2003-10-11",
+          "time": "23:14",
+          "item": "维护部工作证 041",
+          "note": "持证人不符，未领"
+        },
+        {
+          "seq": "042",
+          "date": "待定",
+          "time": "23:14",
+          "item": "空缺，阻塞于 041",
+          "note": "等待中"
+        }
+      ],
+      "body_by_era": {
+        "2004": "统计记录：001 至 040 已领；041 持证人不符，未领；第 042 行待定。"
+      },
+      "voice_notes": [
+        {
+          "role": "041",
+          "tag": "维护员 041",
+          "text": "这 41 条我删不掉，只好加把锁挡住 042。不知道工号就停下。"
+        }
+      ]
+    },
+    {
+      "id": "page_admin_console",
+      "site_theme": "internal",
+      "url": "http://lost.ljinfo.net.cn/admin/audit_console.htm",
+      "title": "内部终端 · 7 号楼自动归档脚本控制台",
+      "nav_label": "后台审核终端",
+      "tier": 3,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "puzzle",
+        "puzzle_id": "puz_admin_login"
+      },
+      "provides_clues": [
+        "clue_source_token"
+      ],
+      "links_to": [
+        "page_cs_chat",
+        "page_archive_duty"
+      ],
+      "pseudo_source": "<!-- AUTO_RESTORE 23:14: 恢复通道口令 NIGHT_2314 -->\n<!-- 041: 锁四已启用。别再往里查。 -->",
+      "source_clue_id": "clue_source_token",
+      "has_cs_chat_link": true,
+      "body_by_era": {
+        "2004": "后台状态：夜间登记运行中。\n041：持证人不符，未领。\n042：等待中。"
+      },
+      "voice_notes": [
+        {
+          "role": "b2",
+          "tag": "招领处",
+          "text": "您好，第 3 处核验节点已通过。通道口令 NIGHT_2314 仍挂起，站内检索后可继续。"
+        },
+        {
+          "role": "041",
+          "tag": "041",
+          "text": "你还是进来了。最后一道锁在门口。下面留言箱我停了，别碰。"
+        }
+      ]
+    },
+    {
+      "id": "page_cs_chat",
+      "site_theme": "internal",
+      "url": "http://lost.ljinfo.net.cn/support/dormant_im.htm",
+      "title": "2003 内部值班留言箱",
+      "nav_label": "2003值班留言箱",
+      "tier": 3,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "link"
+      },
+      "provides_clues": [
+        "clue_cs_mirror"
+      ],
+      "links_to": [
+        "page_admin_console"
+      ],
+      "pseudo_source": "<!-- 端口：127.0.0.1 本地接管 -->",
+      "has_cs_chat_ui": true,
+      "body_by_era": {
+        "2004": "值班台已于 2003 年 10 月停止人工回复。"
+      },
+      "voice_notes": [
+        {
+          "role": "041",
+          "tag": "041",
+          "text": "值班早就停了。别往这儿发工作证编号，关掉页面。"
+        }
+      ]
+    },
+    {
+      "id": "page_final_log",
+      "site_theme": "internal",
+      "url": "http://lost.ljinfo.net.cn/vault/rule_2300.htm",
+      "title": "维护员 041 封存日志",
+      "nav_label": "23:00封存原稿",
+      "tier": 3,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "puzzle",
+        "puzzle_id": "puz_unlock_final"
+      },
+      "provides_clues": [],
+      "links_to": [
+        "page_home"
+      ],
+      "body_by_era": {
+        "2004": "我爸是二区看门的老孙。十月初他走了，名册上第 041 行就轮到我们家。\n我进了信息港维护部，把二区的记录一条条删了，在后台压了四道锁。\n九月二号那晚，002 已经被领走。陈嫂连夜卖了房，说要去小默念书的地方。\n我把自己的证编进 041。人不对，它收不走，队就卡在这儿。\n小默，别签。\n—— 041　2003-10-11 23:09"
+      },
+      "pseudo_source": "<!-- 2003-10-12 01:40 | 041 最后一次修改 -->",
+      "voice_notes": [
+        {
+          "role": "b2",
+          "tag": "招领处",
+          "text": "您好，前 41 条记录均已待结清。如需调取 001 号冷备原始移交单，请前往旧后台底部的 2003值班留言箱 发送 041 唤醒冷备校验。感谢您的耐心等待。"
+        }
+      ]
+    },
+    {
+      "id": "page_archive_001",
+      "site_theme": "internal",
+      "url": "http://lost.ljinfo.net.cn/vault/record_001.htm",
+      "title": "冷备档案：编号 001 原始移交单",
+      "nav_label": "编号001原始封堵单",
+      "tier": 3,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "puzzle",
+        "puzzle_id": "puz_unlock_001"
+      },
+      "provides_clues": [],
+      "links_to": [
+        "page_ending_042"
+      ],
+      "pseudo_source": "<!-- 冷备档案：001 | 队列：等待第 042 号核验 -->",
+      "evidence": {
+        "image": "assets/evidence/notice_001.jpg",
+        "caption": "1990-06-18 移交单原件",
+        "exposure_text": "下角压印两枚红指印：工头（001）与陈建华（002）。底下压印一行小字：42 人名册封存，严禁重启 7 号楼。",
+        "backside_text": "17:40　7 号楼 B2 涌水塌方。内有男童二人，均 7 岁。\n陈姓男童自西侧楼梯爬出。出门后，将防火门外侧插销插上。\n周姓男童未出。\n19:10　陈建华（002）、工头（001）、住户代表到场。议定：不报。\n当夜灌浆封堵，回填。\n\n队列记录：001 至 040 已领。041 持证人不符，阻塞。"
+      },
+      "body_by_era": {
+        "2004": "编号 001。1990 年 6 月 18 日。\n《翠微新村二区工程完工移交单》，扫描件一页，背面有字。"
+      }
+    },
+    {
+      "id": "page_ending_042",
+      "site_theme": "detail",
+      "no_clue_highlight": true,
+      "url": "http://lost.ljinfo.net.cn/item/042_receipt.htm",
+      "title": "招领回执：编号 042",
+      "nav_label": "编号042返还回执",
+      "tier": 3,
+      "era_versions": [
+        "2004"
+      ],
+      "unlock_rule": {
+        "type": "link",
+        "requires_verdict": true
+      },
+      "provides_clues": [],
+      "links_to": [],
+      "hide_marquee": true,
+      "is_printable": true,
+      "pseudo_source": "<!-- LF-{{TODAY_COMPACT}}-042 | 已签收 | 23:14 -->",
+      "detail_fields": [
+        {
+          "label": "办理编号",
+          "value": "LF-{{TODAY_COMPACT}}-042",
+          "mono": true
+        },
+        {
+          "label": "物品",
+          "value": "2003 年户籍迁移存根半张、铁门外侧插销一枚、儿童铁皮铅笔盒"
+        },
+        {
+          "label": "领取人",
+          "value": "陈默"
+        },
+        {
+          "label": "本人签名",
+          "value": "{{SIGNATURE}}"
+        },
+        {
+          "label": "签收时间",
+          "value": "23:14",
+          "mono": true
+        },
+        {
+          "label": "状态",
+          "value": "已签收"
+        }
+      ],
+      "body_by_era": {
+        "2004": "办理记录已归档。"
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "puz_search_cuiwei",
+      "entry_point": "global_search",
+      "target_page": "page_bbs_cuiwei",
+      "required_clues": [
+        "clue_cuiwei_b2"
+      ],
+      "input_type": "search",
+      "answers": [
+        "翠微新村二区"
+      ],
+      "aliases": [
+        "翠微二区",
+        "7号楼地下二层",
+        "翠微新村二区7号楼地下二层"
+      ],
+      "near_misses": {
+        "翠微新村": "只查到一区和三区的常规条目。回首页切到「2003年存档」，看被删记录上的小区全称。",
+        "7号楼": "范围过宽。看 2003 年旧档里多出来的铅笔盒条目写的地点名称。",
+        "地下二层": "加上 2003 年旧档里的具体小区名称再搜。"
+      },
+      "hints": [
+        "回首页在「2003年存档」和「2004年存档」之间来回切一次。",
+        "找 2003 年独有的那条铁皮铅笔盒记录，看它的拾获地点。",
+        "点一下或搜索词条：翠微新村二区"
+      ]
+    },
+    {
+      "id": "puz_search_blueprint",
+      "entry_point": "global_search",
+      "target_page": "page_blueprint_1989",
+      "required_clues": [
+        "clue_blueprint_1989"
+      ],
+      "input_type": "search",
+      "answers": [
+        "1989城建简图"
+      ],
+      "aliases": [
+        "城建简图",
+        "1989规划施工图",
+        "城建档案"
+      ],
+      "near_misses": {
+        "1989": "论坛 1 楼写着这套图纸的全称。",
+        "城建图": "回社区论坛 1 楼核对老张说的图纸全称。",
+        "施工图": "用社区论坛 1 楼提到的年份加四字简称。"
+      },
+      "near_miss_nav": {
+        "page_id": "page_bbs_cuiwei",
+        "label": "回查社区论坛"
+      },
+      "hints": [
+        "社区论坛 1 楼的老张提过一份房管局的图纸名称。",
+        "打开「社区论坛·翠微旧帖」，看 1 楼那句提到房管局的字。",
+        "点一下或搜索：1989城建简图"
+      ]
+    },
+    {
+      "id": "puz_search_signbook",
+      "entry_point": "global_search",
+      "target_page": "page_signbook_2314",
+      "required_clues": [
+        "clue_signbook"
+      ],
+      "input_type": "search",
+      "answers": [
+        "传达室签收簿"
+      ],
+      "aliases": [
+        "签收簿",
+        "西门传达室签收簿",
+        "纸质签收簿"
+      ],
+      "near_misses": {
+        "14路": "看 14 路公交交接本 10.7 那天提到去西门翻看的那本登记簿名称。"
+      },
+      "near_miss_nav": {
+        "page_id": "page_bus_14",
+        "label": "回查14路公交通告"
+      },
+      "hints": [
+        "14 路公交交接本里写过，10 月 7 号去西门值班室翻了一本簿子。",
+        "在 14 路通告下方交接本里找出那本登记簿的全称。",
+        "点一下或搜索：传达室签收簿"
+      ]
+    },
+    {
+      "id": "puz_search_duty",
+      "entry_point": "global_search",
+      "target_page": "page_archive_duty",
+      "required_clues": [
+        "clue_duty_sheet"
+      ],
+      "input_type": "search",
+      "answers": [
+        "翠微二区值班表"
+      ],
+      "aliases": [
+        "二区值班表",
+        "值班表"
+      ],
+      "near_misses": {
+        "041": "041 是工作证编号；要找汇总表名，去看 041 工作证详情页下方。"
+      },
+      "near_miss_nav": {
+        "page_id": "page_badge_041",
+        "label": "回看041工作证详情"
+      },
+      "hints": [
+        "041 号工作证详情页里，招领处留了一处归档表名。",
+        "查看 041 工作证详情页底下的招领处提示或源码注释。",
+        "点一下或搜索：翠微二区值班表"
+      ]
+    },
+    {
+      "id": "puz_admin_login",
+      "entry_point": "admin_login",
+      "target_page": "page_admin_console",
+      "required_clues": [
+        "clue_admin_id",
+        "clue_date_1011"
+      ],
+      "input_type": "password",
+      "answers": [
+        "02141011"
+      ],
+      "aliases": [
+        "0214-1011",
+        "0214 1011"
+      ],
+      "near_misses": {
+        "0214": "四位工号对了，右侧还需填入值班表 041 行的四位入库月日。",
+        "1011": "入库月日对了，左侧四位工号需要回社区论坛 1–4 楼按规则推算。"
+      },
+      "hints": [
+        "把四位维护工号与 041 行的四位入库月日填进值班表审核终端。",
+        "工号按论坛 1–4 楼算出：1 楼尾数 0，2 楼 6 减 4，3 楼 4 号楼 102 百位 1，4 楼层数 4；月日取 041 行 10-11。",
+        "左侧输入 0214，右侧输入 1011。"
+      ]
+    },
+    {
+      "id": "puz_unlock_final",
+      "entry_point": "global_search",
+      "target_page": "page_final_log",
+      "required_clues": [
+        "clue_source_token"
+      ],
+      "input_type": "search",
+      "answers": [
+        "NIGHT_2314"
+      ],
+      "aliases": [
+        "night2314",
+        "night_2314",
+        "NIGHT2314"
+      ],
+      "near_misses": {
+        "2314": "需要完整的英文加下划线加数字口令，可在旧后台招领处日志或源码里看到。"
+      },
+      "hints": [
+        "后台审核终端的招领处日志里留着一个挂起口令。",
+        "打开「查看源文件」或看后台终端底下的招领处记录。",
+        "在顶部搜索框输入：NIGHT_2314"
+      ]
+    },
+    {
+      "id": "puz_cs_wake",
+      "entry_point": "cs_chat",
+      "target_page": "page_cs_chat",
+      "required_clues": [
+        "clue_source_token"
+      ],
+      "input_type": "password",
+      "answers": [
+        "041"
+      ],
+      "aliases": [
+        "LF-2003-041"
+      ],
+      "near_misses": {
+        "0214": "0214 是四位维护工号，这里要填的是三位工作证编号。"
+      },
+      "hints": [
+        "从旧后台进入「2003值班留言箱」，填入涉事维护员的三位工作证编号。",
+        "看之前在首页点开的那张蓝色塑料工作证，编号只有三位。",
+        "在留言箱发送：041"
+      ]
+    },
+    {
+      "id": "puz_unlock_001",
+      "entry_point": "global_search",
+      "target_page": "page_archive_001",
+      "required_clues": [
+        "clue_cs_mirror"
+      ],
+      "input_type": "search",
+      "answers": [
+        "MIRROR_B2"
+      ],
+      "aliases": [
+        "mirrorb2",
+        "mirror_b2",
+        "MIRRORB2"
+      ],
+      "near_misses": {
+        "001": "先到旧后台底部的「2003值班留言箱」提交工作证编号，拿到口令再搜。"
+      },
+      "hints": [
+        "在「2003值班留言箱」唤醒招领处回复后，会给出一条冷备口令。",
+        "在留言箱发送 041，拿到回复的英文口令。",
+        "在顶部搜索框输入：MIRROR_B2"
+      ]
+    }
+  ],
+  "verdict_meta": {
+    "pending_title": "待核验",
+    "pending_epilogue": "前 41 条记录已核验。\n第 042 行暂挂。001 号冷备档案尚未调取。"
+  },
+  "verdict_questions": [
+    {
+      "question": "关于翠微新村二区 7 号楼的地下结构与 1990 年停建原因，哪一项符合档案？",
+      "options": [
+        "7 号楼竣工后改为防空物资库，因产权划转于 1992 年封库停用",
+        "1990 年 6 月 18 日因 B2 突发涌水连夜封堵回填，地上主体未动工",
+        "地下室仅作老旧小区临时泵房，1998 年随市政管网改造一起拆除"
+      ],
+      "correct_index": 1,
+      "required_evidence": {
+        "id": "ev_blueprint_1989",
+        "page_id": "page_blueprint_1989",
+        "mode": "exposure",
+        "choices": [
+          {
+            "id": "",
+            "label": "请选择支撑该结论的档案证据..."
+          },
+          {
+            "id": "ev_badge_041",
+            "label": "041 号塑料工作证（背面）"
+          },
+          {
+            "id": "ev_umbrella_red",
+            "label": "000 号褪色红色折叠伞（暗部调整）"
+          },
+          {
+            "id": "ev_blueprint_1989",
+            "label": "1989 规划施工图（涂抹层显现）"
+          },
+          {
+            "id": "ev_alumni_1990",
+            "label": "临江 1989 级校友录"
+          }
+        ],
+        "specific_rejects": {
+          "": "第 1 题尚未选择支撑档案，请选出一份能证实工程结果的原始档案。",
+          "ev_badge_041": "工作证背面只写着 041 顶号挡队，没有 1990 年工程与地下室数据。",
+          "ev_umbrella_red": "这张照片只拍到墙角 B2 字样，证实不了 1990 年涌水停建的原因。",
+          "ev_alumni_1990": "校友录只记录了同学去向和红伞，没有 7 号楼施工和回填记录。"
+        },
+        "missing_hint": "需要查看「1989 规划施工图」黑墨涂抹层的曝光结果。"
+      }
+    },
+    {
+      "question": "2003 年 10 月每晚 23:14 在西侧传达室签收的记录背后，对应的是哪些人？",
+      "options": [
+        "1990 年 6 月 18 日在沉默名册上登记的工头与知情住户",
+        "当月由物业公司统一安排的夜间巡防保卫人员",
+        "因 14 路末班车改道而到西门登记改乘信息的常住乘客"
+      ],
+      "correct_index": 0,
+      "required_evidence": {
+        "id": "ev_signbook_2314",
+        "page_id": "page_signbook_2314",
+        "mode": "mirror",
+        "choices": [
+          {
+            "id": "",
+            "label": "请选择支撑该结论的档案证据..."
+          },
+          {
+            "id": "ev_bus_14",
+            "label": "14 路公交夜间改线通告"
+          },
+          {
+            "id": "ev_signbook_2314",
+            "label": "传达室纸质签收簿（透视底联）"
+          },
+          {
+            "id": "ev_archive_duty",
+            "label": "翠微二区值班表"
+          },
+          {
+            "id": "ev_final_log",
+            "label": "23:00 封存原稿"
+          }
+        ],
+        "specific_rejects": {
+          "": "第 2 题尚未选择支撑档案，请选出一份能对齐当年签字人名单的证据。",
+          "ev_bus_14": "交接本只写了司机目击和几位邻居，没有 1990 年 42 人名单底稿。",
+          "ev_archive_duty": "值班表只有编号、日期和物品名称，没有当年签收人对照底稿。",
+          "ev_final_log": "041 原稿只说明自己顶替 041 锁表，没有 001 到 040 签字人的底层名单。"
+        },
+        "missing_hint": "需要查看「传达室签收簿」镜像透视后的底层复写联。"
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending_true",
+      "title": "已签收",
+      "required_pages": [
+        "page_final_log",
+        "page_archive_001"
+      ],
+      "signature_field": {
+        "label": "本人签收",
+        "placeholder": "写下你的名字",
+        "accepted": [
+          "陈默",
+          "小默",
+          "我",
+          "042",
+          "林默"
+        ],
+        "rejected_hints": {
+          "周小舟": "周小舟 未在名册中。",
+          "041": "041 持证人不符，队列已在你面前停了很久。",
+          "陈父": "002 已于 2003 年 9 月 2 日认领。",
+          "002": "002 已于 2003 年 9 月 2 日认领。",
+          "工头": "001 已认领。",
+          "001": "001 已认领。",
+          "陈建华": "002 已于 2003 年 9 月 2 日认领。"
+        },
+        "default_reject": "名册前 41 格都已有主人，请签下最后一格该填的名字。"
+      },
+      "epilogue": "前 41 条记录已结清。\n认领人：{{SIGNATURE}}。\n第 042 号记录已写入招领首页列表。"
+    },
+    {
+      "id": "ending_refuse",
+      "title": "未签收",
+      "required_pages": [
+        "page_final_log",
+        "page_archive_001"
+      ],
+      "epilogue": "第 042 号认领单已挂起，保留至明日 23:14。"
+    }
+  ],
+  "browser_history": [
+    {
+      "time": "2004-10-11 23:14",
+      "title": "临江信息港 · 失物招领频道",
+      "url": "http://lost.ljinfo.net.cn/index.htm",
+      "page_id": "page_home"
+    },
+    {
+      "time": "2005-06-18 23:14",
+      "title": "站内检索：周小舟",
+      "url": "http://lost.ljinfo.net.cn/search?q=周小舟"
+    },
+    {
+      "time": "2005-10-11 23:14",
+      "title": "临江信息港 · 失物招领频道",
+      "url": "http://lost.ljinfo.net.cn/index.htm",
+      "page_id": "page_home"
+    },
+    {
+      "time": "2010-10-11 23:14",
+      "title": "编号 000 · 褪色红色折叠伞",
+      "url": "http://lost.ljinfo.net.cn/item/000.htm",
+      "page_id": "page_umbrella_red"
+    },
+    {
+      "time": "2015-06-18 23:14",
+      "title": "临江1989级校友录",
+      "url": "http://school.ljinfo.net.cn/class89/guestbook.htm",
+      "page_id": "page_alumni_1990"
+    },
+    {
+      "time": "三天前 23:14",
+      "title": "临江信息港 · 失物招领频道",
+      "url": "http://lost.ljinfo.net.cn/index.htm",
+      "page_id": "page_home"
+    }
+  ],
+  "today_registrations": [
+    {
+      "lock": 1,
+      "code": "042-A",
+      "time": "{{TODAY}} 22:55",
+      "item": "蓝色塑料卡套边角",
+      "status": "待认领"
+    },
+    {
+      "lock": 2,
+      "code": "042-B",
+      "time": "{{TODAY}} 23:02",
+      "item": "儿童铁皮铅笔盒",
+      "status": "待认领"
+    },
+    {
+      "lock": 3,
+      "code": "042-C",
+      "time": "{{TODAY}} 23:09",
+      "item": "林秀英名下 2003 年旧门钥匙",
+      "status": "核验中"
+    },
+    {
+      "lock": 4,
+      "code": "042-D",
+      "time": "{{TODAY}} 23:13",
+      "item": "生锈的铁门门闩部件",
+      "status": "等待本人签收"
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem_lock1",
+      "trigger": {
+        "type": "puzzle",
+        "id": "puz_search_duty"
+      },
+      "title": "右手",
+      "text": "以前我一直住在人民路，可看见翠微二区这个地名时，右手食指凉了一下。"
+    },
+    {
+      "id": "mem_alumni",
+      "trigger": {
+        "type": "page",
+        "id": "page_alumni_1990"
+      },
+      "title": "那场大雨",
+      "text": "一年级夏天有场大雨。放学时有人把一把红伞塞进过我手里。"
+    },
+    {
+      "id": "mem_lock3",
+      "trigger": {
+        "type": "puzzle",
+        "id": "puz_admin_login"
+      },
+      "title": "改姓那晚",
+      "text": "妈后来把我的姓改成了林。搬家前一晚，她坐在桌边撕过一次户口本。"
+    },
+    {
+      "id": "mem_lock4",
+      "trigger": {
+        "type": "puzzle",
+        "id": "puz_unlock_final"
+      },
+      "title": "回车之后",
+      "text": "敲完回车，右手掌心有点凉。"
+    },
+    {
+      "id": "mem_001",
+      "trigger": {
+        "type": "inspected",
+        "page": "page_archive_001",
+        "mode": "backside"
+      },
+      "title": "门缝",
+      "text": "门关上以前，好像有人喊过我。"
+    }
+  ],
+  "refuse_ending": {
+    "id": "ending_refuse",
+    "title": "未签收",
+    "tray_title": "临江信息港",
+    "tray_body": "042 号认领单已挂起，物品保留至明日 23:14。",
+    "notepad_lines": [
+      "电脑里能删的我都删了。",
+      "每年十月十一号夜里，它自己会亮。我就坐在这儿，等过了十一点一刻再关。",
+      "你爸当年签过字。",
+      "",
+      "----------------------------------------",
+      "23:15",
+      "LF-{{TODAY_COMPACT}}-042　未签收",
+      "伞我还拿着。"
+    ]
+  },
+  "scrapbook_items": [
+    {
+      "id": "scrap_hukou_stub",
+      "trigger": {
+        "type": "initial"
+      },
+      "kind": "cutout",
+      "image": "assets/evidence/hukou_stub_2003.webp",
+      "title": "2003 户籍迁移存根半张",
+      "caption": "妈铁盒里翻出的半张纸，姓名那块撕掉了。"
+    },
+    {
+      "id": "scrap_badge_041",
+      "trigger": {
+        "type": "inspected",
+        "page": "page_badge_041",
+        "mode": "backside"
+      },
+      "kind": "photo",
+      "page_id": "page_badge_041",
+      "mode": "backside",
+      "image": "assets/evidence/badge_041.jpg",
+      "title": "041 工作证",
+      "attach_to_clue": "clue_duty_sheet",
+      "caption": "背面圆珠笔写着：不是在招领，是在点名。"
+    },
+    {
+      "id": "scrap_umbrella_red",
+      "trigger": {
+        "type": "inspected",
+        "page": "page_umbrella_red",
+        "mode": "exposure"
+      },
+      "kind": "photo",
+      "page_id": "page_umbrella_red",
+      "mode": "exposure",
+      "image": "assets/evidence/umbrella_red.jpg",
+      "title": "000 褪色红伞",
+      "attach_to_clue": "clue_umbrella_b2",
+      "caption": "墙角刷着 B2，伞柄刻有半个舟字。"
+    },
+    {
+      "id": "scrap_blueprint_1989",
+      "trigger": {
+        "type": "inspected",
+        "page": "page_blueprint_1989",
+        "mode": "exposure"
+      },
+      "kind": "photo",
+      "page_id": "page_blueprint_1989",
+      "mode": "exposure",
+      "image": "assets/evidence/blueprint_1989.jpg",
+      "title": "1989 施工图",
+      "attach_to_clue": "clue_blueprint_seal",
+      "caption": "黑墨底下写着 1990-06-18 B2 涌水回填。"
+    },
+    {
+      "id": "scrap_signbook_2314",
+      "trigger": {
+        "type": "inspected",
+        "page": "page_signbook_2314",
+        "mode": "mirror"
+      },
+      "kind": "photo",
+      "page_id": "page_signbook_2314",
+      "mode": "mirror",
+      "image": "assets/evidence/signbook_2314.jpg",
+      "title": "传达室签收簿",
+      "attach_to_clue": "clue_signbook_truth",
+      "caption": "底联透出 42 人名册，042 被划掉了。"
+    },
+    {
+      "id": "scrap_notice_001",
+      "trigger": {
+        "type": "inspected",
+        "page": "page_archive_001",
+        "mode": "backside"
+      },
+      "kind": "photo",
+      "page_id": "page_archive_001",
+      "mode": "backside",
+      "image": "assets/evidence/notice_001.jpg",
+      "title": "001 移交单",
+      "caption": "1990-06-18 外侧插销插上。041 阻塞。"
+    },
+    {
+      "id": "scrap_bolt_042",
+      "trigger": {
+        "type": "ending",
+        "id": "ending_true"
+      },
+      "kind": "photo",
+      "image": "assets/evidence/bolt_042.jpg",
+      "title": "7 号楼 B2 铁门插销",
+      "caption": "23:14。这件东西留在西侧传达室了。"
+    }
+  ]
+}

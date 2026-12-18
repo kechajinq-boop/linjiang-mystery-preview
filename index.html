@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>临江信息港 · 失物招领频道 - Microsoft Internet Explorer</title>
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div id="crtOverlay" class="crt-overlay" aria-hidden="true" hidden></div>
+
+  <div id="deskStage" class="desk-stage">
+    <!-- Left: Mother's Win2000 Monitor Frame -->
+    <div class="monitor-bezel">
+      <div class="monitor-screen">
+        <div id="game-app" class="ie-shell">
+          <!-- Windows 2000 IE6 Title Bar -->
+          <header class="ie-titlebar">
+            <div class="ie-titlebar-left">
+              <span class="ie-icon-box">e</span>
+              <span id="ieWindowTitle" class="ie-window-title">临江信息港 · 失物招领频道 - Microsoft Internet Explorer</span>
+            </div>
+            <div class="ie-titlebar-controls">
+              <button type="button" class="win-ctrl" id="btnSoundToggle" title="切换复古音效">音效:开</button>
+              <button type="button" class="win-ctrl" id="btnResetGame" title="清空调查存档重来">重开</button>
+              <button type="button" class="win-ctrl" id="btnMinimizeIE" title="最小化到桌面">_</button>
+              <button type="button" class="win-ctrl" id="btnMaximizeIE" title="还原或最大化窗口">□</button>
+              <button type="button" class="win-ctrl win-ctrl-close" id="btnCloseIE" title="关闭网页窗口">X</button>
+            </div>
+          </header>
+
+          <!-- Classic IE6 Menu Bar (PC) -->
+          <div class="ie-menubar">
+            <div class="ie-menu-dropdown-wrap">
+              <button type="button" class="ie-menu-btn" id="btnMenuFile">文件(F)</button>
+              <div id="fileDropdown" class="ie-menu-dropdown" hidden>
+                <button type="button" class="ie-menu-item" id="btnMenuPrint">打印当前页(P)...</button>
+                <button type="button" class="ie-menu-item" id="btnMenuReset">清空进度重开(N)</button>
+                <button type="button" class="ie-menu-item" id="btnMenuCloseIE">关闭(C)</button>
+              </div>
+            </div>
+            <span>编辑(E)</span>
+            <div class="ie-menu-dropdown-wrap">
+              <button type="button" class="ie-menu-btn" id="btnMenuView">查看(V)</button>
+              <div id="viewDropdown" class="ie-menu-dropdown" hidden>
+                <button type="button" class="ie-menu-item" id="btnMenuSource">源文件(C)...</button>
+                <button type="button" class="ie-menu-item" id="btnMenuRefresh">刷新(R)</button>
+              </div>
+            </div>
+            <div class="ie-menu-dropdown-wrap">
+              <button type="button" class="ie-menu-btn" id="btnMenuFavorites">收藏(A)</button>
+              <div id="favoritesDropdown" class="ie-menu-dropdown" hidden>
+                <button type="button" class="ie-menu-item" id="btnFavHome">临江信息港首页</button>
+                <button type="button" class="ie-menu-item" id="btnOpenHistory">历史记录(H)...</button>
+              </div>
+            </div>
+            <span>工具(T)</span>
+            <div class="ie-menu-dropdown-wrap">
+              <button type="button" class="ie-menu-btn" id="btnMenuHelp">帮助(H)</button>
+              <div id="helpDropdown" class="ie-menu-dropdown" hidden>
+                <button type="button" class="ie-menu-item" id="btnMenuAboutIE">关于 Internet Explorer(A)</button>
+              </div>
+            </div>
+            <span class="ie-menubar-right" id="statusProgressText">已翻档案 1 页 · 记下 0 条</span>
+          </div>
+
+          <!-- IE6 Address + Archive + Search Toolbar -->
+          <div class="ie-toolbar">
+            <div class="ie-nav-group">
+              <button type="button" class="win-btn" id="btnBack" disabled>后退</button>
+              <button type="button" class="win-btn" id="btnForward" disabled>前进</button>
+              <button type="button" class="win-btn" id="btnRefresh" title="刷新当前网页">刷新</button>
+              <button type="button" class="win-btn" id="btnHome">首页</button>
+              <button type="button" class="win-btn mobile-history-btn" id="btnMobileHistory">历史</button>
+            </div>
+            <form id="addressBarForm" class="ie-address-wrap" autocomplete="off">
+              <label class="ie-addr-label" for="addressInput">地址(D)</label>
+              <input id="addressInput" class="ie-address-input" type="text" value="http://lost.ljinfo.net.cn/index.htm" />
+              <button type="submit" class="win-btn win-addr-go" id="btnAddressGo">转到</button>
+            </form>
+            <div class="ie-era-group" id="eraSwitchGroup">
+              <button type="button" class="win-btn era-btn" data-era="2003">2003年存档</button>
+              <button type="button" class="win-btn era-btn active" data-era="2004">2004年存档</button>
+              <button type="button" class="win-btn" id="btnToolbarSource" title="查看当前网页 HTML 源代码">查看源文件</button>
+            </div>
+            <form id="globalSearchForm" class="ie-search-form" autocomplete="off">
+              <input id="globalSearchInput" class="ie-search-input" type="text" placeholder="站内档案/关键词检索..." />
+              <button type="submit" class="win-btn win-btn-primary">搜索</button>
+            </form>
+          </div>
+
+          <!-- Quick Clue Fill Bar (appears when clues collected) -->
+          <div id="quickClueBar" class="quick-clue-bar" hidden>
+            <span class="quick-clue-label">快捷填入检索框：</span>
+            <div id="quickClueChips" class="quick-clue-chips"></div>
+          </div>
+
+          <!-- Search Feedback Banner -->
+          <div id="searchToast" class="search-toast" hidden></div>
+
+          <!-- Main Browser Viewport -->
+          <main class="ie-workspace">
+            <section class="portal-viewport" id="portalViewport">
+              <div id="portalCanvas" class="portal-canvas"></div>
+            </section>
+          </main>
+
+          <!-- IE6 Status Bar -->
+          <footer class="ie-statusbar">
+            <span id="ieStatusLeft">完毕 - 临江信息港 (2003 历史镜像)</span>
+            <span class="ie-status-right">
+              <span id="ieVerifyMeter" class="verify-meter">认领核验 ▯▯▯▯ 0/4</span>
+              <span>Internet 区域 · 本地时间 <b id="ieStatusTime">22:48</b></span>
+            </span>
+          </footer>
+        </div>
+
+        <!-- Windows 2003 Meadow Desktop Layer inside Monitor -->
+        <div id="winDesktopLayer" class="win-desktop" hidden>
+          <div class="desktop-icons">
+            <button type="button" class="desktop-icon desktop-icon-btn" id="btnDesktopMyPC">
+              <div class="desktop-icon-glyph desktop-icon-pc">PC</div>
+              <span>我的电脑</span>
+            </button>
+            <button type="button" class="desktop-icon desktop-icon-btn" id="btnDesktopOpenIE">
+              <div class="desktop-icon-glyph desktop-icon-ie">e</div>
+              <span>Internet Explorer</span>
+            </button>
+            <button type="button" class="desktop-icon desktop-icon-btn" id="btnDesktopOpenNote">
+              <div class="desktop-icon-glyph desktop-icon-txt">TXT</div>
+              <span>历史镜像说明.txt</span>
+            </button>
+            <button type="button" class="desktop-icon desktop-icon-btn" id="btnDesktopRecycle">
+              <div class="desktop-icon-glyph desktop-icon-bin">DEL</div>
+              <span>回收站</span>
+            </button>
+          </div>
+
+          <div class="win-dialog desktop-notepad" id="desktopNotepad">
+            <div class="wb-titlebar">
+              <span>历史镜像说明.txt - 记事本</span>
+              <button type="button" class="win-ctrl" id="btnMinimizeDesktopNote">_</button>
+            </div>
+            <div class="desktop-notepad-body" id="desktopNotepadBody"></div>
+            <div class="desktop-notepad-footer">
+              <button type="button" class="win-btn win-btn-primary" id="btnEnterFromDesktop">打开网页（2003年存档）</button>
+            </div>
+          </div>
+
+          <div id="trayBalloon" class="win-tray-balloon" hidden>
+            <div class="tray-balloon-title" id="trayBalloonTitle"></div>
+            <div class="tray-balloon-body" id="trayBalloonBody"></div>
+          </div>
+        </div>
+
+        <!-- Classic OS Utility Dialog (My Computer / Recycle Bin / About IE) -->
+        <div id="osSimpleDialog" class="win-dialog os-simple-dialog" hidden>
+          <div class="wb-titlebar">
+            <span id="osDialogTitle">我的电脑</span>
+            <button type="button" class="win-ctrl" id="btnCloseOsDialog">X</button>
+          </div>
+          <div id="osDialogBody" class="os-dialog-body"></div>
+          <div class="os-dialog-footer">
+            <button type="button" class="win-btn win-btn-primary" id="btnCloseOsDialogBottom">确定</button>
+          </div>
+        </div>
+
+        <!-- Win2000 Notepad Source Window (IE View -> Source) -->
+        <div id="sourceModal" class="win-dialog notepad-source-popup" hidden>
+          <div class="wb-titlebar">
+            <span id="sourceModalTitle">source.txt - 记事本（IE 查看源文件）</span>
+            <button type="button" class="win-ctrl" id="btnCloseSource">X</button>
+          </div>
+          <pre id="sourceModalBody" class="notepad-source-pre"></pre>
+        </div>
+
+        <!-- Single Unified Monitor OS Taskbar -->
+        <div class="monitor-os-taskbar xp-taskbar" id="monitorTaskbar">
+          <span class="win-start-btn xp-start-btn">开始</span>
+          <button type="button" class="win-task-btn active" id="btnTaskbarNote" hidden>历史镜像说明.txt</button>
+          <button type="button" class="win-task-btn active" id="btnTaskbarBrowser">临江信息港 - Internet Explorer</button>
+          <button type="button" class="win-task-btn" id="btnTaskbarSource" hidden>源文件 - 记事本</button>
+          <button type="button" class="win-task-btn" id="btnDesktopReset" hidden>重开</button>
+          <div class="xp-task-tray" style="margin-left:auto;">
+            <span id="desktopVerifyBadge" class="desktop-endings-badge" hidden></span>
+            <span id="monitorTrayClock">22:48</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Physical Spiral-Bound Ruled Paper Notebook on Desk -->
+    <aside class="workbench-panel physical-notebook" id="workbenchPanel">
+      <div class="wb-titlebar wb-mobile-titlebar">
+        <span>随身笔记</span>
+        <button type="button" class="win-ctrl wb-mobile-close" id="btnCloseDrawer">收起</button>
+      </div>
+      <div class="paper-tabs" role="tablist">
+        <button type="button" class="paper-tab active" data-tab="clues">随手记 <span id="badgeClues" class="tab-badge">0</span></button>
+      </div>
+      <div class="notebook-cover">
+        <div class="spine-rings" aria-hidden="true">
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+        </div>
+        <div class="paper-page">
+          <div class="wb-body paper-scroll" id="wbBody"></div>
+          <div class="wb-footer paper-footer">
+            <span id="wbFooterHint">点网页上带虚线的词就能记到本子上</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Bottom Dock (<900px) -->
+    <nav class="mobile-dock" id="mobileDock">
+      <button type="button" class="win-btn dock-btn" data-open-tab="clues">随手记(<span id="mobClueCount">0</span>)</button>
+      <button type="button" class="win-btn" id="btnMobHistory">历史</button>
+      <button type="button" class="win-btn" id="btnMobSource">源文件</button>
+      <button type="button" class="win-btn win-btn-primary" id="btnMobVerdict" hidden>核验</button>
+    </nav>
+  </div>
+
+  <!-- Black-Screen Intro Typewriter Overlay (Mother's PC) -->
+  <div id="introTypewriter" class="intro-blackscreen" hidden>
+    <div class="intro-typewriter-box">
+      <div id="introTypewriterLines" class="intro-typewriter-lines"></div>
+      <div class="intro-typewriter-actions">
+        <button type="button" class="intro-ghost-btn" id="btnNextIntro">继续</button>
+        <button type="button" class="intro-ghost-btn" id="btnSkipIntro">跳过</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browser History Modal (收藏 -> 历史记录) -->
+  <div id="historyModal" class="modal-backdrop" hidden>
+    <div class="win-dialog history-dialog">
+      <div class="wb-titlebar">
+        <span>历史记录 - 收藏夹与本机访问留痕</span>
+        <button type="button" class="win-ctrl" id="btnCloseHistory">X</button>
+      </div>
+      <div class="history-body">
+        <div class="history-lead">登录用户：LinXiuying（本机系统缓存 · 按时间倒序保留）</div>
+        <div id="historyList" class="history-list"></div>
+        <div class="history-actions">
+          <button type="button" class="win-btn" id="btnCloseHistoryBottom">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evidence Photo Lightbox Modal -->
+  <div id="evidenceModal" class="modal-backdrop" hidden>
+    <div class="win-dialog evidence-dialog">
+      <div class="wb-titlebar">
+        <span id="evidenceModalTitle">证物检证查看器</span>
+        <button type="button" class="win-ctrl" id="btnCloseEvidence">X</button>
+      </div>
+      <div class="evidence-body">
+        <div class="evidence-layout">
+          <div class="evidence-visual-col">
+            <div class="evidence-stage" id="evidenceStage">
+              <img id="evidenceImg" src="" alt="证物扫描照" />
+              <div id="evidenceBacksideCard" class="evidence-backside-card" hidden>
+                <div class="backside-paper" id="evidenceBacksideText"></div>
+              </div>
+            </div>
+            <div id="evidenceCaption" class="evidence-caption"></div>
+          </div>
+          <div class="evidence-transcript-pane">
+            <div class="evidence-transcript-head" id="evidenceModeLabel">档案转录：正面原图</div>
+            <div class="evidence-transcript-body" id="evidenceTranscriptBody"></div>
+            <div class="evidence-controls">
+              <button type="button" class="win-btn" id="btnZoomEvidence" hidden>放大细节</button>
+              <button type="button" class="win-btn" id="btnToggleExposure">暗部曝光检证</button>
+              <button type="button" class="win-btn" id="btnToggleMirror" hidden>镜像翻转透视</button>
+              <button type="button" class="win-btn" id="btnToggleBackside">翻转查看背面</button>
+              <button type="button" class="win-btn" id="btnCloseEvidenceBottom">返回页面</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workbench Dev Tools (auto-stripped on release build) -->
+  <script src="src/game.js"></script>
+</body>
+</html>

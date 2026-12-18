@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "title": "临江信息港 · 氛围与难度调参",
+  "difficulty_presets": [
+    {
+      "id": "immersive",
+      "label": "硬核考古（弱提示）",
+      "values": {
+        "clue_highlight_mode": 0,
+        "hint_cooldown_sec": 30,
+        "crt_filter_opacity": 0.16,
+        "sfx_volume": 0.65
+      }
+    },
+    {
+      "id": "standard",
+      "label": "标准调查（推荐）",
+      "values": {
+        "clue_highlight_mode": 1,
+        "hint_cooldown_sec": 10,
+        "crt_filter_opacity": 0.1,
+        "sfx_volume": 0.55
+      }
+    },
+    {
+      "id": "story",
+      "label": "轻松看剧情（强高亮）",
+      "values": {
+        "clue_highlight_mode": 2,
+        "hint_cooldown_sec": 0,
+        "crt_filter_opacity": 0.05,
+        "sfx_volume": 0.45
+      }
+    }
+  ],
+  "values": [
+    {
+      "id": "clue_highlight_mode",
+      "label": "可疑线索词高亮强度（0隐蔽/1微提示/2明显）",
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "value": 1
+    },
+    {
+      "id": "hint_cooldown_sec",
+      "label": "下一级提示冷却（秒）",
+      "type": "range",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "value": 10
+    },
+    {
+      "id": "crt_filter_opacity",
+      "label": "老式显示器扫描线强度",
+      "type": "range",
+      "min": 0,
+      "max": 0.35,
+      "step": 0.05,
+      "value": 0.1
+    },
+    {
+      "id": "sfx_volume",
+      "label": "复古按键与提示音量",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "value": 0.55
+    }
+  ]
+}
